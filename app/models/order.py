@@ -20,3 +20,7 @@ class OrderResponse(BaseModel):
             status=order["status"],
             created_at=order["created_at"],
         )
+
+class CreateOrderRequest(BaseModel):
+    customer_id: str
+    total: float

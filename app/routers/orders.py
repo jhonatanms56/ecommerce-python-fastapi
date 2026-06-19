@@ -1,11 +1,27 @@
 from fastapi import APIRouter, HTTPException
-from app.models.order import OrderResponse
+from app.models.order import CreateOrderRequest, OrderResponse
 from app.services import order_service, s3_service
 
 
 # Equivalent to @RestController + @RequestMapping("/orders") in Java
 router = APIRouter(prefix="/orders", tags=["orders"])
 
+# Equivalent to your Java:
+# @PostMapping
+# @Operation(summary = "Create a new order")
+# public ResponseEntity<OrderResponse> create(@RequestBody CreateOrderRequest request)
+@router.post(
+    "",
+    response_model=OrderResponse,
+    status_code=201,
+    summary="Create a new order",
+)
+def create_order(request: CreateOrderRequest) -> OrderResponse:
+    order = order_service.create_order(
+        customer_id=request.customer_id,
+        total=request.total,
+    )
+    return OrderResponse.from_order(order)
 
 # Equivalent to your Java:
 # @GetMapping("/customer/{customerId}")
