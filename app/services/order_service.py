@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from app.services import s3_service
 import uuid
 from app.models.order import OrderResponse
@@ -41,7 +41,7 @@ def create_order(customer_id: str, total: float) -> dict:
         "customer_id": customer_id,
         "total": total,
         "status": "pending",
-        "created_at": datetime.utcnow(),
+        "created_at": datetime.now(timezone.utc).isoformat(),
     }
     _fake_orders.append(order)
 
